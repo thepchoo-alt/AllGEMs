@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllGEMs Consulting</title>
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+            --accent-blue-light: #E0E7FF;
+            --brand-blue-main: #1D4ED8; /* Vibrant blue from logo */
+            --brand-blue-dark: #0F172A; /* Deep navy from logo text */
+            --text-muted: #475569;
+            --text-dark: #0F172A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navigation Header */
+        header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid rgba(224, 231, 255, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 75px; /* Adjust height based on your logo file dimensions */
+            display: block;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--brand-blue-main);
+        }
+
+        /* Section Layouts */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+			scroll-behavior: smooth;    /* Makes the transition smooth instead of a sudden jump */
+			scroll-margin-top: 100px;  /* Pushes the section down so the header doesn't cover it */
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--brand-blue-dark);
+            margin-bottom: 2.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--brand-blue-main);
+            border-radius: 2px;
+        }
+
+        /* Hot News Section */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .news-card {
+            background: var(--bg-white);
+            border: 1px solid rgba(224, 231, 255, 0.8);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 2rem;
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--brand-blue-main);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .news-card h3 {
+            color: var(--brand-blue-dark);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .news-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Workflows Section */
+        .bg-alt {
+            background-color: var(--bg-white);
+            border-top: 1px solid rgba(224, 231, 255, 0.5);
+            border-bottom: 1px solid rgba(224, 231, 255, 0.5);
+			scroll-margin-top: 100px;
+        }
+
+        .workflow-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .workflow-side-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+        }
+
+        .workflow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .step-item {
+            display: flex;
+            background: var(--bg-light);
+            padding: 1.8rem;
+            border-radius: 8px;
+            align-items: flex-start;
+            gap: 1.5rem;
+            border-left: 4px solid var(--brand-blue-main);
+        }
+
+        .step-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--brand-blue-main);
+            line-height: 1;
+        }
+
+        .step-content h3 {
+            color: var(--brand-blue-dark);
+            margin-bottom: 0.4rem;
+            font-size: 1.15rem;
+        }
+        
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tailor Made Section */
+        .tailor-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .tailor-text h3 {
+            font-size: 1.6rem;
+            color: var(--brand-blue-dark);
+            margin-bottom: 1rem;
+        }
+
+        .tailor-text p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--brand-blue-main);
+            color: white;
+            padding: 0.8rem 2.2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-top: 1rem;
+            box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #1e40af;
+            transform: translateY(-1px);
+        }
+
+        .tailor-visual-card {
+            background: var(--brand-blue-dark);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tailor-visual-card h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--bg-white);
+            position: relative;
+            z-index: 2;
+        }
+
+        .tailor-visual-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .tailor-visual-card li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.05rem;
+            color: #94A3B8;
+        }
+
+        .tailor-visual-card li::before {
+            content: "✦";
+            color: #38BDF8;
+        }
+
+        /* Footer & Map styling */
+        footer {
+            background-color: var(--brand-blue-dark);
+            color: var(--bg-light);
+            padding: 5rem 2rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+        }
+
+        .footer-info h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--bg-white);
+        }
+
+        .address-block {
+            margin-bottom: 1.5rem;
+            font-style: normal;
+            line-height: 1.8;
+        }
+
+        .address-block p {
+            color: #94A3B8;
+        }
+
+        .contact-details p {
+            font-size: 0.95rem;
+            color: #94A3B8;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 280px;
+            background-color: #1E293B;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modern Abstract Blueprint/Map Placeholder */
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #0f172a 80%);
+            position: relative;
+        }
+
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+            background-size: 30px 30px;
+            top: 0;
+            left: 0;
+        }
+
+        /* Animated Pin Matching Logo Gradient Concept */
+        .location-pin {
+            width: 24px;
+            height: 24px;
+            background-color: var(--brand-blue-main);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            box-shadow: -4px 4px 10px rgba(0,0,0,0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .location-pin::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background-color: var(--bg-white);
+            border-radius: 50%;
+            position: absolute;
+            top: 7px;
+            left: 7px;
+        }
+
+        @keyframes pulse {
+            0% { transform: rotate(-45deg) scale(1); }
+            50% { transform: rotate(-45deg) scale(1.15); box-shadow: -6px 6px 14px rgba(29, 78, 216, 0.4); }
+            100% { transform: rotate(-45deg) scale(1); }
+        }
+
+        .map-label {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(15, 23, 42, 0.9);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #38BDF8;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            .workflow-layout, .tailor-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .workflow-side-image {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1.2rem;
+                padding: 1.5rem 1rem;
+            }
+            .nav-menu {
+                gap: 1.5rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Menu -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-container">
+                <!-- Replace 'logo.png' with your actual path, e.g., 'allgems-logo.png' -->
+                <img src="AllGEMs_logo.png" alt="AllGEMs Consulting Logo">
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#news">Hot News</a></li>
+                    <li><a href="#workflows">Workflows</a></li>
+                    <li><a href="#tailor-made">Tailor Made</a></li>
+                    <li><a href="#find-us">Find Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hot News Section -->
+    <section id="news">
+        <h2 class="section-title">Hot News</h2>
+        <div class="news-grid" id="news-grid">
+            <p style="color: var(--text-muted);">Loading latest news...</p>
+        </div>
+
+    </section>
+
+    <!-- Workflows Section -->
+    <div class="bg-alt">
+        <section id="workflows">
+            <h2 class="section-title">Workflows</h2>
+            <div class="workflow-layout">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Collaboration and workflow plotting" class="workflow-side-image">
+                <div class="workflow-steps">
+                    <div class="step-item">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h3>Deep-Dive Architecture Audit</h3>
+                            <p>We analyze your business processes, data management structures, and core friction points to isolate performance improvements.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h3>Tailored Execution Pathways</h3>
+                            <p>Instead of rigid frameworks, we deliver flexible, modular roadmap integrations built explicitly for deployment speed.</p>
+                        </div>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h3>Continuous Analytics Loop</h3>
+                            <p>Integrating clear validation loops allows corporate ecosystems to smoothly self-correct when external market variables change.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Tailor Made Section -->
+    <section id="tailor-made">
+        <h2 class="section-title">Tailor Made</h2>
+        <div class="tailor-content">
+            <div class="tailor-text">
+                <h3>Bespoke Corporate Solutions</h3>
+                <p>Off-the-shelf business templates rarely withstand complex market realities. At AllGEMs, we structurally design consulting plans around your organization's unique operational requirements, technical frameworks, and niche target metrics.</p>
+                <p>Let us align your core underlying frameworks directly with sustainable, high-impact growth targets.</p>
+                <a href="#find-us" class="cta-button">Connect With an Expert</a>
+            </div>
+            <div class="tailor-visual-card">
+                <h4>Custom Focus Pillars</h4>
+                <ul>
+                    <li>Advanced Business Risk & Volatility Analysis</li>
+                    <li>Cross-Border PR, Growth, & Trade Strategy</li>
+                    <li>Technical Process Optimization Engineering</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area (Find Us) -->
+    <footer id="find-us">
+        <div class="footer-container">
+            <div class="footer-info">
+                <h2>Find Us</h2>
+                <address class="address-block">
+                    <p style="font-weight: 700; color: white; margin-bottom: 0.4rem;">AllGEMs Consulting HQ</p>
+                    <p>123 Sukhumvit Road, Khlong Toei</p>
+                    <p>Bangkok, 10110, Thailand</p>
+                </address>
+                <div class="contact-details">
+                    <p>Email: partner@allgems-consulting.com</p>
+                    <p style="margin-top: 0.25rem;">Hours: Mon - Fri | 09:00 - 18:00</p>
+                </div>
+            </div>
+            
+            <!-- Minimalist blueprint visual map with location pin -->
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <div class="location-pin"></div>
+                </div>
+                <div class="map-label">AllGEMs HQ Vector Map</div>
+            </div>
+        </div>
+        <div style="max-width: 1200px; margin: 4rem auto 0 auto; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.05); font-size: 0.85rem; color: #475569; text-align: center;">
+            &copy; 2026 AllGEMs Consulting. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Paste your Apps Script /exec URL here after deploying
+        const FEED_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+
+        fetch(FEED_URL)
+            .then(res => res.json())
+            .then(items => {
+                const grid = document.getElementById('news-grid');
+                grid.innerHTML = '';
+                // Show the 3 most recent rows, newest (last row) first
+                items.slice(-3).reverse().forEach(item => {
+                    const card = document.createElement('a');
+                    card.className = 'news-card';
+                    card.href = `news-detail.html?id=${encodeURIComponent(item.id)}`;
+                    card.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="news-image">
+                        <div class="news-content">
+                            <span class="news-date">${item.date}</span>
+                            <h3>${item.title}</h3>
+                            <p>${item.summary}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+            })
+            .catch(err => {
+                document.getElementById('news-grid').innerHTML =
+                    '<p style="color: var(--text-muted);">Unable to load news right now.</p>';
+                console.error('News feed error:', err);
+            });
+    </script>
+</body>
+</html>
